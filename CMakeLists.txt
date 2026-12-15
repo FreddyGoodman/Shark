@@ -6,8 +6,8 @@
 #         * examples/CMakeLists.txt
 #         * docs/CMakeLists.txt
 #####################################################################
+cmake_minimum_required( VERSION 3.20...3.31 )
 project( shark )
-cmake_minimum_required( VERSION 3.1 FATAL_ERROR)
 
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 INCLUDE (CheckFunctionExists)
@@ -145,13 +145,13 @@ if(NOT Boost_USE_STATIC_LIBS)
 endif()
 
 find_package( 
-	Boost 1.48.0 REQUIRED COMPONENTS
+	Boost 1.74 REQUIRED COMPONENTS
 	serialization
 	filesystem system
 )
 
 if(NOT Boost_FOUND)
-	message(FATAL_ERROR "Please make sure Boost 1.48.0 is installed on your system")
+	message(FATAL_ERROR "Please make sure Boost 1.74 or newer is installed on your system")
 endif()
 
 if (WIN32)
@@ -245,7 +245,7 @@ if( ENABLE_CBLAS )
 			#vendor versions might come with additional libraries which would be bad.
 			try_compile(CBLAS_COMPILE 
 				"${PROJECT_BINARY_DIR}/cBlasCheck"
-				"${CMAKE_SOURCE_DIR}/cBlasCheck.cpp"
+				"${shark_SOURCE_DIR}/cBlasCheck.cpp"
 				CMAKE_FLAGS "-DINCLUDE_DIRECTORIES=${CBLAS_INCLUDE_PATH}"
 				LINK_LIBRARIES ${CBLAS_LIBRARY}
 			)
@@ -476,11 +476,11 @@ install(EXPORT SharkTargets DESTINATION "${INSTALL_CMAKE_DIR}" COMPONENT dev)
 #                  Configure the Shark.h file
 #####################################################################
 configure_file (
-	"${CMAKE_SOURCE_DIR}/include/shark/Core/Shark.h.in"
-	"${CMAKE_BINARY_DIR}/include/shark/Core/Shark.h"
+	"${shark_SOURCE_DIR}/include/shark/Core/Shark.h.in"
+	"${shark_BINARY_DIR}/include/shark/Core/Shark.h"
 )
 install(FILES
-	"${CMAKE_BINARY_DIR}/include/shark/Core/Shark.h"
+	"${shark_BINARY_DIR}/include/shark/Core/Shark.h"
 	DESTINATION "${SHARK_INSTALL_INCLUDE_DIR}/shark/Core/" COMPONENT deV
 )
 

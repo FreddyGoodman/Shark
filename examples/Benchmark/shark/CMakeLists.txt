@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.1 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.20...3.31)
 
 project(Shark_Benchmarks)
 
@@ -9,8 +9,6 @@ macro( SHARK_ADD_BENCHMARK SRC NAME )
 
 	add_executable(${NAME} ${CMAKE_CURRENT_SOURCE_DIR}/${SRC})
 	target_link_libraries(${NAME} ${SHARK_LIBRARIES})
-	set_property(TARGET ${NAME} PROPERTY CXX_STANDARD 11)
-	set_property(TARGET ${NAME} PROPERTY CXX_STANDARD_REQUIRED ON)
 endmacro()
 
 SHARK_ADD_BENCHMARK(nearest_neighbours.cpp NearestNeighbours)

@@ -9,7 +9,7 @@
 #       Get Boost Unit test                  #
 #####################################################################
 find_package( 
-	Boost 1.48.0 REQUIRED COMPONENTS
+	Boost 1.74 REQUIRED COMPONENTS
 	unit_test_framework
 )
 
@@ -38,8 +38,6 @@ macro(SHARK_ADD_TEST SRC NAME)
 	# Create the test executable
 	add_executable( ${NAME} ${SRC} Models/derivativeTestHelper.h )
 	target_link_libraries( ${NAME} shark ${boost_unit_test_lib})
-	set_property(TARGET ${NAME} PROPERTY CXX_STANDARD 11)
-	set_property(TARGET ${NAME} PROPERTY CXX_STANDARD_REQUIRED ON)
 
 	if(GCOV_CHECK)
 		target_link_libraries( ${NAME} gcov)
@@ -257,11 +255,11 @@ set_tests_properties( Trainers_LinearSvmTrainer PROPERTIES LABELS "slow" )
 add_custom_command(
 	TARGET Data_Csv
 	POST_BUILD
-	COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/Test/test_output
+	COMMAND ${CMAKE_COMMAND} -E make_directory ${shark_BINARY_DIR}/Test/test_output
 )
 
 add_custom_command(
 	TARGET Data_ExportKernelMatrix
 	POST_BUILD
-	COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/Test/test_output
+	COMMAND ${CMAKE_COMMAND} -E make_directory ${shark_BINARY_DIR}/Test/test_output
 )

@@ -34,6 +34,25 @@ void testDatasetEquality(LabeledData<int, int> const& set1, LabeledData<int, int
 
 BOOST_AUTO_TEST_SUITE (Data_Dataset)
 
+BOOST_AUTO_TEST_CASE( TransformElementsAndBatches )
+{
+	Data<int> data = createDataFromRange(std::vector<int>{1, 2, 3}, 2);
+	auto elements = transform(data, [](int value) { return value * 2; });
+	auto batches = transform(data, [](IntVector const& batch) {
+		IntVector result(batch.size());
+		for (std::size_t i = 0; i != batch.size(); ++i)
+			result(i) = batch(i) * 2;
+		return result;
+	});
+
+	BOOST_REQUIRE_EQUAL(elements.numberOfElements(), 3u);
+	BOOST_REQUIRE_EQUAL(batches.numberOfElements(), 3u);
+	for (std::size_t i = 0; i != 3; ++i) {
+		BOOST_CHECK_EQUAL(elements.element(i), (i + 1) * 2);
+		BOOST_CHECK_EQUAL(batches.element(i), elements.element(i));
+	}
+}
+
 BOOST_AUTO_TEST_CASE( Set_Test )
 {
 	std::vector<int> inputs;

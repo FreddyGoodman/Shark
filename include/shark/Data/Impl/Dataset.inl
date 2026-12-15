@@ -46,6 +46,7 @@
 
 #include <algorithm>
 #include <memory>
+#include <type_traits>
 
 namespace shark {
 namespace detail{
@@ -646,13 +647,13 @@ private:
 	template<class B>
 	struct TransformedDataElementTypeFromBatch{
 		typedef typename batch_to_element<
-			typename std::result_of<Functor&&(B)>::type 
+			typename std::invoke_result<Functor&&, B>::type
 		>::type type;
 	};
 public:
 	typedef typename boost::mpl::eval_if<
 		CanBeCalled<Functor,T>,
-		std::result_of<Functor&&(T) >,
+		std::invoke_result<Functor&&, T>,
 		TransformedDataElementTypeFromBatch<
 			typename Batch<T>::type 
 		>

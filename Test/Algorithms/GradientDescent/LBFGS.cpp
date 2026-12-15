@@ -115,7 +115,7 @@ BOOST_AUTO_TEST_CASE( LBFGS_Constrained ){
 	std::size_t trials = 100;
 	std::size_t iterations = 100;
 	double eps = 1.e-13;
-	boost::progress_display pd( trials * iterations );
+	boost::timer::progress_display pd( trials * iterations );
 	for( size_t trial =0;trial != static_cast<size_t>(trials);++trial ){
 		function.init();
 		optimizer.init(function);

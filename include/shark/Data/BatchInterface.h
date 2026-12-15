@@ -149,7 +149,7 @@ public:
 	}
 	
 	operator Vector(){
-		return Vector(*this);
+		return Vector(static_cast<row_type const&>(*this));
 	}
 };
 

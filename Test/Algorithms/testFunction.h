@@ -2,7 +2,7 @@
 #define TEST_ALGORITHMS_TESTFUNCTION_H
 
 #include <shark/Core/utility/functional.h>
-#include <boost/progress.hpp>
+#include <boost/timer/progress_display.hpp>
 #include <boost/range/adaptor/transformed.hpp>
 
 #include <fstream>
@@ -12,7 +12,7 @@
 namespace shark {
 template<class Point, class Function>
 void testFunction(AbstractSingleObjectiveOptimizer<Point>& optimizer,Function& function,unsigned int trials,unsigned int iterations, double epsilon = 1.e-15){
-	boost::progress_display pd( trials * iterations );
+	boost::timer::progress_display pd( trials * iterations );
 		
 	std::vector<double> stats;
 	function.init();
@@ -55,7 +55,7 @@ void testFunction(
  	unsigned int trials,unsigned int iterations,
 	double epsilon = 1.e-15
 ){
-	boost::progress_display pd( trials * iterations );
+	boost::timer::progress_display pd( trials * iterations );
 		
 	RealVector stats;
 	function.init();

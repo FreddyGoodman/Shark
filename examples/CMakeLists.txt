@@ -26,8 +26,6 @@ macro( SHARK_ADD_EXAMPLE TUT_SRC NAME COMPONENT )
 	if( BUILD_EXAMPLES )
 		add_executable(${NAME} ${EXAMPLES_CPP_DIR}/${TUT_SRC}.cpp)
 		target_link_libraries(${NAME} shark)
-		set_property(TARGET ${NAME} PROPERTY CXX_STANDARD 11)
-		set_property(TARGET ${NAME} PROPERTY CXX_STANDARD_REQUIRED ON)
 
 		# Add the dependencies to the target examples
 		add_dependencies(sharkexamples ${NAME})

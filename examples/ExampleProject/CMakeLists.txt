@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.20...3.31)
 
 # This project is designed to be built outside the Shark source tree.
 # set Shark_DIR to the proper location
