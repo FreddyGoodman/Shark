@@ -24,6 +24,10 @@ The CMake build requires CMake 3.20 or newer, a compiler with C++23 support,
 Boost 1.74 or newer (serialization, filesystem and system; also
 unit_test_framework when building tests), and OpenSSL.
 
+When embedded using add_subdirectory, link against the shark target to
+inherit its include directories, C++23 requirement, and OpenMP dependency
+when enabled.
+
 BUILDING THE DOCUMENTATION: To build the documentation yourself (e.g.,
 if you need to read it locally in order to install it, i.e., because
 you don't have internet), see doc/README.txt

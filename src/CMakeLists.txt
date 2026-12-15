@@ -31,6 +31,14 @@ endforeach()
 # Create the shark library
 add_library( shark ${SHARK_SRCS} ${SHARK_HEADERS} )
 target_link_libraries( shark ${LINK_LIBRARIES})
+if(SHARK_USE_OPENMP)
+	target_link_libraries(shark OpenMP::OpenMP_CXX)
+endif()
+target_include_directories(shark SYSTEM PUBLIC
+	$<BUILD_INTERFACE:${shark_SOURCE_DIR}/include>
+	$<BUILD_INTERFACE:${shark_BINARY_DIR}/include>
+	$<INSTALL_INTERFACE:${SHARK_INSTALL_INCLUDE_DIR}>
+)
 
 set_target_properties( shark PROPERTIES DEBUG_POSTFIX _debug )
 target_compile_features(shark PUBLIC cxx_std_23)
